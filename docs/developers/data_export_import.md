@@ -127,7 +127,7 @@ pg_dump "$DATABASE_URL" --data-only --no-owner --column-inserts \
 
 Since the data is in a standard PostgreSQL database, an operator can also connect a reporting tool to it, browse or query the data there, and download the results as CSV or JSON. [Metabase](https://www.metabase.com) is an open-source tool of this kind. Such a tool is separate software; it is not a part of the LMS.
 
-Give the tool a database user of its own, which can only read. These statements, run by the owner of the database, create a user that can read the curriculum tables, of every school in the installation, and nothing else:
+Give the tool a database user of its own, which can only read. These statements create a user that can read the curriculum tables, of every school in the installation, and nothing else. Run them as a superuser, or as a role that has `CREATEROLE` and owns the tables:
 
 ```sql
 CREATE ROLE lms_reports LOGIN PASSWORD 'choose-a-password';
@@ -159,7 +159,7 @@ Files are stored under generated names. The `active_storage_blobs` table of the 
 pg_dump "$DATABASE_URL" --no-owner > backup.sql
 ```
 
-Load the dump into a new, empty database, copy the uploaded files to the new file storage without renaming them, and point the new installation to both.
+Load the dump into a new, empty database, copy the uploaded files to the new file storage without renaming them, and point the new installation to both. Use the same kind of file storage as the old installation: the record of each file keeps the name of the storage service it was saved under.
 
 ```bash
 psql "$NEW_DATABASE_URL" < backup.sql

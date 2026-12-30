@@ -69,7 +69,7 @@ Replace the example values with your SMTP server's details. `SMTP_ADDRESS` is th
 
 Port 587 requires STARTTLS. For servers using implicit TLS, set `SMTP_PORT=465`. Other ports also require STARTTLS.
 
-`SMTP_PORT` defaults to `587`, and `SMTP_AUTHENTICATION` defaults to `plain`. If your SMTP server does not require authentication, you can omit `SMTP_USERNAME` and `SMTP_PASSWORD`. Otherwise, set both. The `login` and `cram_md5` authentication methods are also supported.
+`SMTP_PORT` defaults to `587`, and `SMTP_AUTHENTICATION` defaults to `plain`. If your SMTP server does not require authentication, omit `SMTP_USERNAME`, `SMTP_PASSWORD` and `SMTP_AUTHENTICATION`. Otherwise, set both the username and the password. The `login` and `cram_md5` authentication methods are also supported.
 
 Make sure the SMTP server allows email from your configured sender address (`DEFAULT_SENDER_EMAIL_ADDRESS`), and test sending a sign-in email to an address outside your own domain.
 
@@ -128,7 +128,7 @@ The `CLOUDFRONT_*` variables should be left unset with this option. If you are m
 ACTIVE_STORAGE_SERVICE=local
 ```
 
-Files are stored in the `storage` directory of the application (`/app/storage` in the Docker image). This needs no storage server, and suits installations that run on a single server.
+Files are stored in the `storage` directory of the application (`/app/storage` in the Docker image). This needs no storage server. It suits trying the LMS out, and small installations that run on a single server; for other production installations, use S3 or an S3-compatible server.
 
 1. Mount a persistent volume at this path. Without one, uploaded files are lost whenever the container is replaced.
 2. The web and worker processes must share this volume, since both read and write uploaded files.
